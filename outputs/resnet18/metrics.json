@@ -1,0 +1,74 @@
+{
+  "model": "resnet18",
+  "split": "test",
+  "checkpoint_epoch": 10,
+  "checkpoint_val_macro_f1": 0.9954916496411211,
+  "n_test": 2725,
+  "accuracy": 0.9955963302752293,
+  "macro_f1": 0.9929647741469086,
+  "weighted_f1": 0.9955942076242308,
+  "n_errors": 12,
+  "test_inference_seconds": 69.36429420000059,
+  "per_class": {
+    "Bacterial spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 319
+    },
+    "Early blight": {
+      "precision": 0.9865771812080537,
+      "recall": 0.98,
+      "f1": 0.9832775919732442,
+      "support": 150
+    },
+    "Late blight": {
+      "precision": 0.9965156794425087,
+      "recall": 1.0,
+      "f1": 0.9982547993019197,
+      "support": 286
+    },
+    "Leaf mold": {
+      "precision": 1.0,
+      "recall": 0.993006993006993,
+      "f1": 0.9964912280701754,
+      "support": 143
+    },
+    "Septoria": {
+      "precision": 0.9962546816479401,
+      "recall": 1.0,
+      "f1": 0.99812382739212,
+      "support": 266
+    },
+    "Spider mites": {
+      "precision": 0.9880478087649402,
+      "recall": 0.9880478087649402,
+      "f1": 0.9880478087649402,
+      "support": 251
+    },
+    "Target spot": {
+      "precision": 0.9904306220095693,
+      "recall": 0.981042654028436,
+      "f1": 0.9857142857142858,
+      "support": 211
+    },
+    "Yellow leaf curl": {
+      "precision": 0.9987577639751553,
+      "recall": 1.0,
+      "f1": 0.9993784959602238,
+      "support": 804
+    },
+    "Mosaic virus": {
+      "precision": 0.9655172413793104,
+      "recall": 1.0,
+      "f1": 0.9824561403508771,
+      "support": 56
+    },
+    "Healthy": {
+      "precision": 1.0,
+      "recall": 0.99581589958159,
+      "f1": 0.9979035639412998,
+      "support": 239
+    }
+  }
+}

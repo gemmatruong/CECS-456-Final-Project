@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dataset (download from Kaggle; never commit)
+archive.zip
+*.zip
+data/
+
+# Training outputs, checkpoints, large artifacts
+# (only the small result files below are committed, so the reported numbers can be checked)
+outputs/**
+!outputs/**/
+!outputs/results_summary.md
+!outputs/small_cnn/metrics.json
+!outputs/small_cnn/history.csv
+!outputs/small_cnn/run_info.json
+!outputs/small_cnn/confusion_matrix.csv
+!outputs/resnet18/metrics.json
+!outputs/resnet18/history.csv
+!outputs/resnet18/run_info.json
+!outputs/resnet18/confusion_matrix.csv
+*.pt
+*.pth
+*.ckpt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Report draft (submitted separately on Canvas)
+report/

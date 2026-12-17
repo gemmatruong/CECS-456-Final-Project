@@ -1,0 +1,74 @@
+# Single source of truth for the experiment. Both models read the same file.
+
+seed: 42
+
+paths:
+  zip: archive.zip                       # Kaggle download, kept out of Git
+  zip_root: "plantvillage dataset/color" # only the color variant is used
+  raw_dir: data/raw                      # extracted tomato images go here
+  manifest: splits/manifest.csv          # path,label,split,... (committed to Git)
+  dedup_report: splits/dedup_report.json
+  outputs: outputs
+
+# Exact Kaggle folder names, approved 2026-12-06 (counts verified from archive.zip).
+classes:
+  - Tomato___Bacterial_spot                       # 2127
+  - Tomato___Early_blight                         # 1000
+  - Tomato___Late_blight                          # 1909
+  - Tomato___Leaf_Mold                            # 952
+  - Tomato___Septoria_leaf_spot                   # 1771
+  - Tomato___Spider_mites Two-spotted_spider_mite # 1676
+  - Tomato___Target_Spot                          # 1404
+  - Tomato___Tomato_Yellow_Leaf_Curl_Virus        # 5357
+  - Tomato___Tomato_mosaic_virus                  # 373
+  - Tomato___healthy                              # 1591
+
+# Short names used only in figures and tables.
+display_names:
+  Tomato___Bacterial_spot: Bacterial spot
+  Tomato___Early_blight: Early blight
+  Tomato___Late_blight: Late blight
+  Tomato___Leaf_Mold: Leaf mold
+  Tomato___Septoria_leaf_spot: Septoria
+  Tomato___Spider_mites Two-spotted_spider_mite: Spider mites
+  Tomato___Target_Spot: Target spot
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus: Yellow leaf curl
+  Tomato___Tomato_mosaic_virus: Mosaic virus
+  Tomato___healthy: Healthy
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+dedup:
+  group_by_leaf_tag: true # "GH_HL Leaf 422", "422.1", "422.2" -> same group (same physical leaf)
+  near_duplicate: true
+  dhash_size: 16          # 16x16 difference hash = 256 bits
+  # Hamming threshold, chosen 2026-12-06 after visually inspecting pairs: same-leaf
+  # copies appeared up to d~54, different leaves from d~49. Merging is same-class only.
+  # Re-shot photos of one leaf can be 75-130 apart, so this does NOT catch all of them.
+  dhash_max_distance: 56
+
+data:
+  image_size: 128
+  num_workers: 4
+  # ImageNet statistics, used for BOTH models so preprocessing is identical.
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+train:
+  epochs: 12              # shared budget for both models
+  batch_size: 32
+  optimizer: adamw
+  scheduler: cosine
+  selection_metric: val_macro_f1   # checkpoint selection; test set never used here
+
+models:
+  small_cnn:
+    lr: 0.001
+    weight_decay: 0.0001
+  resnet18:
+    lr: 0.0003
+    weight_decay: 0.0001
+    pretrained: true      # torchvision ResNet18_Weights.IMAGENET1K_V1

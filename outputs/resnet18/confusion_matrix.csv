@@ -1,0 +1,11 @@
+,Bacterial spot,Early blight,Late blight,Leaf mold,Septoria,Spider mites,Target spot,Yellow leaf curl,Mosaic virus,Healthy
+Bacterial spot,319,0,0,0,0,0,0,0,0,0
+Early blight,0,147,1,0,1,0,0,0,1,0
+Late blight,0,0,286,0,0,0,0,0,0,0
+Leaf mold,0,0,0,142,0,0,1,0,0,0
+Septoria,0,0,0,0,266,0,0,0,0,0
+Spider mites,0,0,0,0,0,248,1,1,1,0
+Target spot,0,1,0,0,0,3,207,0,0,0
+Yellow leaf curl,0,0,0,0,0,0,0,804,0,0
+Mosaic virus,0,0,0,0,0,0,0,0,56,0
+Healthy,0,1,0,0,0,0,0,0,0,238

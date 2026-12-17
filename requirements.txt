@@ -1,0 +1,11 @@
+# CPU build of PyTorch. Install with:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# (On a CUDA machine, install torch/torchvision from the matching CUDA index instead.)
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.2
+pandas==3.1.0
+scikit-learn==1.9.0
+matplotlib==3.11.1
+pillow==12.3.0
+PyYAML==6.0.3
