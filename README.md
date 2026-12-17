@@ -50,5 +50,7 @@ Seeds are fixed, but results on different hardware may differ by a few test imag
 
 ## Sources
 
-- Dataset: A. Ali, "PlantVillage Dataset," Kaggle; images from D. P. Hughes and M. Salathé, arXiv:1511.08060, 2015.
-- ResNet18: K. He et al., "Deep Residual Learning for Image Recognition," CVPR 2016; torchvision `IMAGENET1K_V1` weights.
+- A. Ali, "PlantVillage Dataset," Kaggle. https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset (accessed Dec. 6, 2026).
+- TorchVision maintainers and contributors, "TorchVision: PyTorch's Computer Vision library," ResNet18_Weights.IMAGENET1K_V1. https://pytorch.org/vision/
+- W. Zhang, "Convolutional Neural Network (I-II-III)," CECS 456 Machine Learning lecture slides, California State University, Long Beach, Fall 2026.
+- This project was completed with Claude AI assistance. 
